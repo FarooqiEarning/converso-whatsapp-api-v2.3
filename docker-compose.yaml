@@ -1,0 +1,189 @@
+services:
+  # ==========================================
+  # DATABASE SERVICE (PostgreSQL 15)
+  # ==========================================
+  database:
+    container_name: converso_db
+    image: postgres:15-alpine
+    restart: always
+    env_file:
+      - .env
+    command:
+      - postgres
+      - -c
+      - max_connections=500
+      - -c
+      - listen_addresses=*
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend-net
+    expose:
+      - "5432"
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: '1.00'
+          memory: 1G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ==========================================
+  # CACHE SERVICE (Redis 7)
+  # ==========================================
+  redis:
+    container_name: converso_redis
+    image: redis:7-alpine
+    restart: always
+    command: redis-server --port 6379 --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - backend-net
+    expose:
+      - "6379"
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  # ==========================================
+  # MAIN API SERVICE
+  # ==========================================
+  api:
+    container_name: converso_api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "0.0.0.0:8990:8990"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_CONNECTION_URI=postgresql://postgres:1S9uk4BU8PS0@database:5432/cwa-v2.3?sslmode=disable
+      - CACHE_REDIS_URI=redis://redis:6379/6
+      - S3_ENDPOINT=minio
+      - S3_PORT=9000
+    volumes:
+      - api_instances:/app/instances
+      - api_store:/app/store
+    tmpfs:
+      - /tmp:mode=1777,size=256M # Memory-backed tmpfs for temporary files
+      - /app/prisma/migrations:mode=1777,size=10M # Memory-backed writable directory for Prisma migrations at runtime
+    read_only: true # Container root filesystem is read-only for security
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL # Drop all Linux kernel capabilities
+    networks:
+      - backend-net
+      - frontend-net
+      - minio_default
+    deploy:
+      resources:
+        limits:
+          cpus: '1.50'
+          memory: 2G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "node", "/app/healthcheck.js"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ==========================================
+  # SAAS PLATFORM PORTAL
+  # ==========================================
+  portal:
+    container_name: converso_portal
+    build:
+      context: .
+      dockerfile: saas-portal/Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-https://whatsapp-manager.api.conversoempire.world/}
+    restart: always
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "0.0.0.0:3767:3767" # Exposed locally; protect with reverse proxy in production
+    environment:
+      - PORT=3767
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - frontend-net
+    deploy:
+      resources:
+        limits:
+          cpus: '1.00'
+          memory: 1G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ==========================================
+# VOLUMES
+# ==========================================
+volumes:
+  postgres_data:
+    name: converso_postgres_data
+  redis_data:
+    name: converso_redis_data
+  api_instances:
+    name: converso_api_instances
+  api_store:
+    name: converso_api_store
+
+# ==========================================
+# NETWORKS
+# ==========================================
+networks:
+  backend-net:
+    name: converso_backend_net
+    internal: true # Totally isolated backend network
+  frontend-net:
+    name: converso_frontend_net
+    driver: bridge
+  minio_default:
+    external: true
