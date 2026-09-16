@@ -335,7 +335,7 @@ export class SaasAdminRouter extends RouterBroker {
             </div>
             <p>You can now access your dashboard, connect WhatsApp instances, and start automating!</p>
             <div style="text-align: center; margin: 25px 0;">
-              <a href="http://server.conversoempire.world:3767" style="display: inline-block; padding: 12px 24px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Go to Dashboard</a>
+              <a href="http://server-m.plumix.agency:3767" style="display: inline-block; padding: 12px 24px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Go to Dashboard</a>
             </div>
             <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eee;" />
             <p style="font-size: 12px; color: #9ca3af; text-align: center;">Converso WhatsApp API by Converso Empire</p>
@@ -357,7 +357,7 @@ export class SaasAdminRouter extends RouterBroker {
             </div>
             <p>Please double-check your payment reference, transaction ID, or submit a new payment proof on the portal.</p>
             <div style="text-align: center; margin: 25px 0;">
-              <a href="http://server.conversoempire.world:3767/onboarding/select-plan" style="display: inline-block; padding: 12px 24px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Resubmit Payment proof</a>
+              <a href="http://server-m.plumix.agency:3767/onboarding/select-plan" style="display: inline-block; padding: 12px 24px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Resubmit Payment proof</a>
             </div>
             <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eee;" />
             <p style="font-size: 12px; color: #9ca3af; text-align: center;">Converso WhatsApp API by Converso Empire</p>
@@ -376,7 +376,7 @@ export class SaasAdminRouter extends RouterBroker {
             </div>
             <p>You can check your submission on the portal and submit updated info.</p>
             <div style="text-align: center; margin: 25px 0;">
-              <a href="http://server.conversoempire.world:3767/onboarding/waiting-approval" style="display: inline-block; padding: 12px 24px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Check Status</a>
+              <a href="http://server-m.plumix.agency:3767/onboarding/waiting-approval" style="display: inline-block; padding: 12px 24px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Check Status</a>
             </div>
             <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eee;" />
             <p style="font-size: 12px; color: #9ca3af; text-align: center;">Converso WhatsApp API by Converso Empire</p>

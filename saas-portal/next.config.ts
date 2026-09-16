@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   },
   // Add this block to allow your external domain
   allowedDevOrigins: [
-    'server.conversoempire.world', 
+    'server-m.plumix.agency', 
     'localhost:3767'
   ],
 };
