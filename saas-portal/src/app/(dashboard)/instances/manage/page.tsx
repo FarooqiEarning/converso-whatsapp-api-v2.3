@@ -338,7 +338,7 @@ function InstanceDetailsContent() {
   }
 
   // API SDK Example generation
-  const apiBaseUrl = "https://whatsapp.api.conversoempire.world"
+  const apiBaseUrl = "http://server-m.plumix.agency:8990"
   const sdkExampleContent = useMemo(() => {
     const key = instance?.token || "sk_instance_token_placeholder"
     if (apiExampleLang === "curl") {
@@ -541,8 +541,8 @@ sendWhatsAppMessage();`
               key={item.id}
               onClick={() => setActiveTab(item.id)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-semibold rounded-lg transition-colors text-left ${activeTab === item.id
-                  ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
+                ? "bg-primary/10 text-primary"
+                : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
                 }`}
             >
               <item.icon className="h-4 w-4" />
@@ -1374,19 +1374,19 @@ sendWhatsAppMessage();`
             </div>
           )}
 
-      {pairingInstance && (
-        <PairingDialog
-          instanceName={pairingInstance}
-          isOpen={!!pairingInstance}
-          onOpenChange={(open) => {
-            if (!open) setPairingInstance(null)
-          }}
-          onSuccess={() => {
-            loadInstanceData()
-            setPairingInstance(null)
-          }}
-        />
-      )}
+          {pairingInstance && (
+            <PairingDialog
+              instanceName={pairingInstance}
+              isOpen={!!pairingInstance}
+              onOpenChange={(open) => {
+                if (!open) setPairingInstance(null)
+              }}
+              onSuccess={() => {
+                loadInstanceData()
+                setPairingInstance(null)
+              }}
+            />
+          )}
         </div>
       </div>
     </div>

@@ -25,7 +25,7 @@ export default function RegisterPage() {
     setIsLoading(true)
 
     try {
-      const apiUrl = "https://whatsapp.api.conversoempire.world"
+      const apiUrl = "http://server-m.plumix.agency:8990"
       const response = await fetch(`${apiUrl}/saas/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

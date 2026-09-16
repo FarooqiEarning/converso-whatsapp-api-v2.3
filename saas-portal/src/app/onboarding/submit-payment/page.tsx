@@ -66,7 +66,7 @@ function SubmitPaymentContent() {
 
     setIsSubmitting(true)
     try {
-      const apiUrl = "https://whatsapp.api.conversoempire.world"
+      const apiUrl = "http://server-m.plumix.agency:8990"
 
       // Submit as FormData since it contains an optional screenshot file
       const formData = new FormData()

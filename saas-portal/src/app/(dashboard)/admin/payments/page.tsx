@@ -58,7 +58,7 @@ export default function AdminPaymentsPage() {
 
     setIsReviewing(true)
     try {
-      const apiUrl = "https://whatsapp.api.conversoempire.world"
+      const apiUrl = "http://server-m.plumix.agency:8990"
       const response = await fetch(`${apiUrl}/saas/admin/payments/${selectedPayment.id}/review`, {
         method: "PUT",
         headers: {
@@ -160,7 +160,7 @@ export default function AdminPaymentsPage() {
                       </TableRow>
                     ) : (
                       payments.map((payment) => {
-                        const apiUrl = "https://whatsapp.api.conversoempire.world"
+                        const apiUrl = "http://server-m.plumix.agency:8990"
                         const imageSrc = payment.screenshotUrl?.startsWith("http")
                           ? payment.screenshotUrl
                           : `${apiUrl}${payment.screenshotUrl}`
@@ -301,7 +301,7 @@ export default function AdminPaymentsPage() {
                         variant="ghost"
                         className="h-7 text-xs text-primary font-semibold"
                         onClick={() => {
-                          const apiUrl = "https://whatsapp.api.conversoempire.world"
+                          const apiUrl = "http://server-m.plumix.agency:8990"
                           const imageSrc = selectedPayment.screenshotUrl?.startsWith("http")
                             ? selectedPayment.screenshotUrl
                             : `${apiUrl}${selectedPayment.screenshotUrl}`

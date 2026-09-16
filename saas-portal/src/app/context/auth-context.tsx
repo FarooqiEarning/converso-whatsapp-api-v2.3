@@ -35,7 +35,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       try {
         const refreshToken = localStorage.getItem("saas_refresh_token");
         if (!refreshToken) return;
-        const response = await fetch("https://whatsapp.api.conversoempire.world/saas/auth/refresh", {
+        const response = await fetch("http://server-m.plumix.agency:8990/saas/auth/refresh", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ refreshToken }),

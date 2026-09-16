@@ -1,4 +1,4 @@
-const API_URL = "https://whatsapp.api.conversoempire.world";
+const API_URL = "http://server-m.plumix.agency:8990";
 
 class ApiError extends Error {
   status: number;

@@ -94,7 +94,7 @@ services:
       - DATABASE_CONNECTION_URI=postgresql://postgres:1S9uk4BU8PS0@database:5432/cwa-v2.3?sslmode=disable
       - CACHE_REDIS_URI=redis://redis:6379/6
       - S3_ENDPOINT=minio
-      - S3_PORT=9000
+      - S3_PORT=9980
     volumes:
       - api_instances:/app/instances
       - api_store:/app/store
@@ -136,7 +136,7 @@ services:
       context: .
       dockerfile: saas-portal/Dockerfile
       args:
-        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-https://whatsapp-manager.api.conversoempire.world/}
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://server-m.plumix.agency:3767/}
     restart: always
     depends_on:
       api:

@@ -22,7 +22,7 @@ export default function LoginPage() {
     setIsLoading(true)
 
     try {
-      const apiUrl = "https://whatsapp.api.conversoempire.world"
+      const apiUrl = "http://server-m.plumix.agency:8990"
       const response = await fetch(`${apiUrl}/saas/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
